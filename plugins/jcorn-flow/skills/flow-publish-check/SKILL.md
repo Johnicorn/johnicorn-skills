@@ -13,9 +13,11 @@ Full text: `~/.jcorn-flow/METHOD.md`, section 7.
 1. **What goes out.** Name the exact payload: a build folder (`dist/`, `build/`, `.deploy/`), the files
    a push adds, or one document. Never a whole repo or source root as a deploy payload — if there is no
    build folder, build one from an allow-list first.
-2. **The words list.** The human keeps a private list (from `templates/forbidden-words.txt`) **outside**
-   the payload and outside the repo — it names what is private. If there is none, offer to create it
-   and ask once for the names to put in it (clients, people, private projects, domains). Never write
+2. **The words list.** The human keeps a private list **outside** the payload and outside every repo —
+   it names what is private. Default place: `~/.jcorn-flow/publish-words.txt`. If there is none, offer to
+   create it from `templates/forbidden-words.txt` and ask once for the names (clients, people, private
+   projects, domains). Replace the example entries; write each name as `\bname\b` (plus its inflected
+   forms); give every pattern a `sample:` it must match; delete sections you do not need. Never write
    that list into the repo you are publishing.
 3. **Scan.**
    `python <skill folder>/scripts/publish_check.py <payload> --list <words file>`, where `<skill folder>`

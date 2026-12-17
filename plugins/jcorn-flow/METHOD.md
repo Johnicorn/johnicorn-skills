@@ -400,4 +400,6 @@ and dated; their numbers are measurements from that practice, not benchmarks.
 - Path rules, helper definitions and hooks are Claude Code features; in Antigravity the map asks the
   agent to read the rule files by hand.
 - The guard and the scanner need Python 3.
+- `@~/…` imports in `CLAUDE.md` follow Claude Code's documentation; they were not tested on Windows in
+  this release.
 - Model tiers, prices and platform facts are dated; re-check them (section 15).

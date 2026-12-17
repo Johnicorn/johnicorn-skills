@@ -20,6 +20,7 @@ the plan. Anything that writes, spends or publishes comes after it.
 - **internal** — nothing leaves the machine (no deploy, publish, message, account change, nothing a client sees).
 
 Light path reply: `Plan: <what> · $0 · done when <check>` — then do it in the same turn and run the check.
+No plan file; HANDOFF's "Plan" field says "light path".
 
 ## 2. Full path
 

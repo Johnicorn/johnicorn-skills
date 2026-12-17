@@ -1,0 +1,8 @@
+# Stable line endings for projects that agents edit (offered by flow-setup on Windows).
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
