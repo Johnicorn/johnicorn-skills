@@ -1,18 +1,34 @@
 {
   "name": "johnicorn-skills",
   "description": "Agent workflow skills by Johnicorn, built and tested in real client work",
-  "version": "2.0.0",
-  "owner": { "name": "Jānis Patmalnieks" },
+  "version": "3.0.0",
+  "owner": {
+    "name": "Jānis Patmalnieks"
+  },
   "plugins": [
     {
-      "name": "stafete",
-      "displayName": "Stafete",
-      "source": "./plugins/stafete",
-      "description": "Agent relay: Claude Code and Google Antigravity take turns on one project without losing the thread. Session start, one-block HANDOFF with a guard, cross-agent review, and a lessons loop through an Obsidian vault",
-      "version": "0.2.0",
-      "author": { "name": "Jānis Patmalnieks" },
+      "name": "jcorn-flow",
+      "displayName": "jcorn-flow",
+      "source": "./plugins/jcorn-flow",
+      "description": "The complete working method for AI coding agents (Claude Code + Google Antigravity): plan before work with spend gates, verified 'done', one-block HANDOFF relay between sessions and tools, cross-review, cheap helpers and token discipline, a lessons loop, 15 ratified laws, path rules, an autopilot charter and a publish scanner",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jānis Patmalnieks"
+      },
       "license": "MIT",
-      "keywords": ["handoff", "multi-agent", "antigravity", "agents-md", "session-memory", "code-review", "obsidian", "workflow"],
+      "keywords": [
+        "workflow",
+        "methodology",
+        "handoff",
+        "multi-agent",
+        "antigravity",
+        "agents-md",
+        "planning",
+        "code-review",
+        "subagents",
+        "publishing",
+        "lessons"
+      ],
       "category": "productivity"
     }
   ]

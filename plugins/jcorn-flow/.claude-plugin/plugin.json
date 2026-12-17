@@ -1,0 +1,11 @@
+{
+  "name": "jcorn-flow",
+  "displayName": "jcorn-flow",
+  "version": "1.0.0",
+  "description": "The complete working method for AI coding agents (Claude Code + Google Antigravity): plan before work with spend gates, verified 'done', one-block HANDOFF relay between sessions and tools, cross-review, cheap helpers and token discipline, a lessons loop, 15 ratified laws, path rules, an autopilot charter and a publish scanner",
+  "author": {
+    "name": "Jānis Patmalnieks"
+  },
+  "license": "MIT",
+  "skills": "./skills/"
+}

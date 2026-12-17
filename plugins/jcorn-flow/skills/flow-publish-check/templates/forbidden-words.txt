@@ -1,0 +1,40 @@
+# Words that must never be published — your private list for publish_check.py
+#
+# Keep YOUR copy outside every repository you publish (e.g. next to your keys folder): the list itself
+# names what is private. Format: a "## section" heading, then "rx:" lines (Python regular expressions,
+# case-insensitive) and "sample:" lines. Every sample MUST be matched by the section's patterns —
+# otherwise the scanner stops with "broken list" (a positive control: a list that cannot hit is not
+# allowed to report "clean"). Write samples in the forms that really occur (inflections, plurals).
+
+## Clients and people
+# rx: \bjane\b
+# rx: acme[- ]?corp
+# sample: Acme Corp
+rx: \bexample-client\b
+sample: example-client
+
+## Private projects
+# Project names, internal domains and folder names you do not want public.
+rx: \bmy-secret-project\b
+sample: my-secret-project
+
+## Local paths
+# A Windows drive path, a Git Bash home or projects path, a Claude Code project-memory folder name.
+rx: (?<![a-z])[a-z]:[\\/]
+rx: /[a-z]/(users|projects)\b
+rx: \b[a-z]--(?:projects|users)\b
+sample: C:\Projects\x
+sample: /c/Users/x
+sample: ~/.claude/projects/C--Projects-x
+
+## E-mail addresses
+# Any address is a finding to review. To allow one public address, put it in a negative lookahead.
+rx: (?<![\w.+-])[\w.+-]+@[\w-]+\.[a-z]{2,}
+sample: someone@example.com
+
+## Preview and internal addresses
+rx: [\w-]+\.pages\.dev
+rx: [\w-]+\.workers\.dev
+rx: localhost:\d+
+sample: my-site-v2.pages.dev
+sample: localhost:8080

@@ -1,9 +1,0 @@
-{
-  "name": "stafete",
-  "displayName": "Stafete",
-  "version": "0.2.0",
-  "description": "Agent relay: Claude Code and Google Antigravity take turns on one project without losing the thread. Session start, one-block HANDOFF with a guard, cross-agent review, and a lessons loop through an Obsidian vault",
-  "author": { "name": "Jānis Patmalnieks" },
-  "license": "MIT",
-  "skills": "./skills/"
-}
