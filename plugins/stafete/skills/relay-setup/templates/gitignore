@@ -1,0 +1,14 @@
+# Keys and env files never go into git (keep keys in one folder outside every project)
+.env
+.env.*
+*.env
+*.pem
+*.key
+*credentials*.json
+secrets/
+
+# System and tool clutter
+.DS_Store
+Thumbs.db
+__pycache__/
+node_modules/

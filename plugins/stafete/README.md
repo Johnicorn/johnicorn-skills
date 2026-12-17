@@ -1,27 +1,39 @@
-# Stafete
+# Stafete — an agent relay
 
-Aģentu stafete: **Claude Code** un **Google Antigravity** pārmaiņus strādā vienā projektā un turpina
-viens otra darbu. Katra sesija sākas ar `HANDOFF.md` un beidzas ar jaunu HANDOFF bloku un commit.
-Otrs aģents var pārbaudīt pirmā darbu, un mācības caur Obsidian vault kļūst par noteikumiem.
+*Stafete* is Latvian for a relay race. Here, the runners are AI coding agents.
 
-Īsumā, kas tas ir un kam: [BRIEF.md](BRIEF.md). Pilna metodika ar pamatojumiem: [BLUEPRINT.md](BLUEPRINT.md).
+**What it is.** A working order plus five skills that let **Claude Code** and **Google Antigravity**
+take turns on the same project. Each one continues from where the other stopped, and nothing gets
+lost between sessions or tools.
 
-## Skilli
+**Who it is for.** Anyone who works with two coding agents on the same projects. It also helps if you
+use only one tool but the agent keeps forgetting where it left off between sessions.
 
-| Skills | Kad | Ko saki |
+## The problems it solves
+
+| Problem | What stafete does |
+|---|---|
+| A new session does not know where the last one stopped | Every session ends with `HANDOFF.md`: one block with the current state and the next step |
+| Each tool has its own memory, and the other cannot see it | Everything shared lives in project files: rules, state, facts, plans |
+| The agent says "done" without checking | "Done" only with a check, and the other agent can re-check it |
+| The same mistakes come back | Lessons go to an Obsidian vault, the human approves them, and they become rules |
+
+## Skills
+
+| Skill | When | What you say |
 |---|---|---|
-| `stafetes-iestatisana` | Vienreiz datorā un vienreiz katram projektam | *"Iestati stafeti globāli"* / *"…šim projektam"* |
-| `sesijas-sakums` | Katras sesijas sākumā | *"Lasi HANDOFF.md un turpini"* |
-| `sesijas-nodosana` | Katras sesijas beigās un pirms rīka maiņas | *"Nodod darbu"* |
-| `krusta-parbaude` | Kad otram aģentam jāpārbauda pirmā darbs | *"Pārbaudi iepriekšējā aģenta darbu"* |
-| `macibu-cilpa` | Kad radās mācība; ratifikācija vault sesijā | *"Ieraksti mācību"* / *"Ratificē mācības"* |
+| `relay-setup` | Once per computer, then once per project | *"Set up the relay globally"* / *"…for this project"* |
+| `relay-start` | At the start of every session | *"Read HANDOFF.md and continue"* |
+| `relay-handoff` | At the end of every session and before switching tools | *"Hand off"* |
+| `relay-review` | When one agent should check the other's work | *"Review the previous agent's work"* |
+| `relay-lessons` | When something went wrong or surprised you; ratifying in the vault | *"Record a lesson"* / *"Ratify lessons"* |
 
-Skilli ir rakstīti pēc atvērtā Agent Skills formāta (`SKILL.md` ar `name` un `description`), ko
-lasa gan Claude Code, gan Antigravity.
+The skills use the open Agent Skills format (`SKILL.md` with `name` and `description`), which both
+Claude Code and Antigravity read. Talk to the agent in any language; it answers in yours.
 
-## Uzstādīšana
+## Install
 
-### A. Abiem rīkiem ar vienu skriptu (ieteicams iesācējam)
+### A. Both tools with one script (simplest)
 
 Windows (PowerShell):
 
@@ -38,13 +50,14 @@ macOS / Linux:
 git clone https://github.com/Johnicorn/johnicorn-skills ~/johnicorn-skills && bash ~/johnicorn-skills/plugins/stafete/install.sh
 ```
 
-Skripts kopē skillus uz `~/.claude/skills/` (Claude Code) un `~/.agents/skills/` (Antigravity).
-Ja Antigravity skillus neredz, palaid skriptu ar mērķi `~/.gemini/config/skills`.
-Atjaunināt: `git pull` repo mapē un palaid skriptu vēlreiz.
+The script copies the skills to `~/.claude/skills/` (Claude Code) and `~/.agents/skills/` (Antigravity).
+If Antigravity does not list them, run the script again with the target `~/.gemini/config/skills`.
+To update: `git pull` in the repo folder and run the script again.
 
-### B. Claude Code kā spraudnis (atjaunojas pats)
+### B. Claude Code as a plugin (updates itself)
 
-Terminālī (ja `claude` komandas nav, uzstādi to: `irm https://claude.ai/install.ps1 | iex`):
+In a terminal (if the `claude` command is missing, install it first: Windows
+`irm https://claude.ai/install.ps1 | iex`):
 
 ```powershell
 claude plugin marketplace add Johnicorn/johnicorn-skills
@@ -53,17 +66,25 @@ claude plugin marketplace add Johnicorn/johnicorn-skills
 claude plugin install stafete@johnicorn-skills
 ```
 
-Spraudnis parādās arī Claude desktop lietotnē; tā skilli sarakstā ir ar priekšvārdu, piem.
-`/stafete:sesijas-sakums`. Antigravity skillus tad uzstādi ar A skriptu, norādot
-tikai Antigravity mapi: `install.ps1 -Targets "$HOME\.agents\skills"`.
-Neizmanto A un B Claude Code vienlaikus, citādi katrs skills būs divreiz.
+The plugin also shows up in the Claude desktop app. Its skills carry a prefix there, e.g.
+`/stafete:relay-start`. Then install the Antigravity side with script A, naming only the Antigravity
+folder: `install.ps1 -Targets "$HOME\.agents\skills"`. Do not use A and B for Claude Code at the same
+time, or every skill will be listed twice.
 
-## Pēc uzstādīšanas
+## After installing
 
-1. Jaunā sesijā: *"Iestati stafeti globāli."* (noteikumi abiem aģentiem un mācību vault)
-2. Katrā projektā: *"Iestati stafeti šim projektam."*
-3. Tālāk katra sesija: *"Lasi HANDOFF.md un turpini"* → darbs → *"Nodod darbu"*.
+1. In a new session: *"Set up the relay globally."* (shared rules for both agents and a lessons vault)
+2. In each project: *"Set up the relay for this project."*
+3. From then on, every session: *"Read HANDOFF.md and continue"* → work → *"Hand off"*.
 
-## Licence
+The full method, with the reasons behind every rule: [BLUEPRINT.md](BLUEPRINT.md).
 
-MIT (sk. repo `LICENSE`).
+## Status
+
+Version 0.2. All five skills were tried end to end by fresh Claude Code agents in throwaway projects.
+They have not yet been run on a real Antigravity install; the Antigravity paths come from its
+documentation (December 2026). Reports and fixes are welcome.
+
+## License
+
+MIT (see the repository `LICENSE`).

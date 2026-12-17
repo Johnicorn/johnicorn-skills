@@ -1,55 +1,58 @@
-# Stafete — darba metodika diviem aģentiem
+# Stafete — a working method for two coding agents
 
-> Jāņa Patmalnieka darba prakse, pārnesta cilvēkam, kurš sāk ar **Claude Code** (desktop lietotne)
-> un turpina strādāt arī **Google Antigravity**. Abi aģenti strādā vienos un tajos pašos projektos
-> un turpina viens otra darbu. Versija 0.1 · 2026-12-17.
+> The daily practice of Jānis Patmalnieks, written so anyone can set it up from scratch: you work
+> in **Claude Code** and in **Google Antigravity**, on the same projects, and each agent continues the
+> other's work. Version 0.2 · 2026-12-17.
 
-## 0. Īsumā
+## 0. In short
 
-1. **Patiesība dzīvo repo failos, ne aģenta galvā.** Ko vajag zināt abiem aģentiem, tas ir projekta
-   mapē: `AGENTS.md`, `HANDOFF.md`, `atmina/`, `docs/`. Rīku privātajām atmiņām nav jāuzticas.
-2. **Katra sesija sākas ar HANDOFF un beidzas ar HANDOFF un commit.** Nākamo sesiju var vadīt cits
-   aģents citā rīkā, un viņam ir tikai faili un git.
-3. **Aģenta teiktais ir hipotēze, līdz tas pārbaudīts.** "Gatavs" ir tikai pēc pārbaudes, un otrs
-   aģents to var pārbaudīt vēlreiz (krusta pārbaude).
-4. **Kļūda, kas netiek pierakstīta, atkārtojas.** Mācības iet Obsidian vault iesūtnē, likumus
-   apstiprina cilvēks, un tie atgriežas noteikumos, ko lasa abi aģenti.
+1. **The truth lives in the repository, not in an agent's head.** What both agents need to know is in
+   the project folder: `AGENTS.md`, `HANDOFF.md`, `memory/`, `docs/`. Tool-private memories are not trusted.
+2. **Every session starts with HANDOFF and ends with HANDOFF and a commit.** The next session may be a
+   different agent in a different tool, and all it has is files and git.
+3. **What an agent says is a hypothesis until it is checked.** "Done" comes only after a check, and the
+   other agent can check it again (cross-review).
+4. **A mistake that is not written down comes back.** Lessons go to an Obsidian vault inbox, the human
+   approves rules, and the rules return to the instructions both agents read.
 
-Viss pārējais šajā dokumentā ir šo četru lietu tehnika.
+Everything else in this document is technique for these four ideas.
 
-## 1. Kas kur dzīvo
+## 1. What lives where
 
-| Fails vai mape | Kas tur | Claude Code | Antigravity |
+| File or folder | What is in it | Claude Code | Antigravity |
 |---|---|---|---|
-| `~/.gemini/AGENTS.md` | Tavi globālie noteikumi, viena versija abiem | caur importu | lasa |
-| `~/.claude/CLAUDE.md` | Rinda `@~/.gemini/AGENTS.md` + tikai Claude lietas | lasa | — |
-| `<projekts>/AGENTS.md` | Projekta noteikumi un stafetes kārtība | caur `CLAUDE.md` | lasa |
-| `<projekts>/CLAUDE.md` | Viena rinda `@AGENTS.md` | lasa | — |
-| `<projekts>/HANDOFF.md` | Pašreizējais stāvoklis un nākamais solis, viens bloks | lasa | lasa |
-| `<projekts>/atmina/` | Pārbaudīti fakti un lēmumi, kas der ilgāk par sesiju | lasa | lasa |
-| `<projekts>/docs/plani/` | Apstiprinātie plāni ar "pabeigts, kad" | lasa | lasa |
-| `<projekts>/docs/parbaudes/` | Krusta pārbaužu atskaites | lasa | lasa |
-| `<projekts>/docs/session-log.md` | Sesiju saraksts, ģenerēts no git | lasa | lasa |
-| `<projekts>/tools/handoff_guard.py` | Sargs, kas neļauj HANDOFF uzbriest | palaiž | palaiž |
-| Mācību vault (Obsidian) | Mācību melnraksti, likumi | raksta | raksta |
-| Claude auto memory | Claude privātās piezīmes | jā | **neredz** |
-| Antigravity Knowledge, plāni sarunas mapē | Antigravity privātās piezīmes | **neredz** | jā |
+| `~/.gemini/AGENTS.md` | Your global rules, one version for both | via import | reads |
+| `~/.claude/CLAUDE.md` | The line `@~/.gemini/AGENTS.md` + Claude-only notes | reads | — |
+| `<project>/AGENTS.md` | Project rules and the relay routine | via `CLAUDE.md` | reads |
+| `<project>/CLAUDE.md` | One line: `@AGENTS.md` | reads | — |
+| `<project>/HANDOFF.md` | Current state and the next step, one block | reads | reads |
+| `<project>/memory/` | Verified facts and decisions that outlive a session | reads | reads |
+| `<project>/docs/plans/` | Approved plans with "done when" checks | reads | reads |
+| `<project>/docs/reviews/` | Cross-review reports | reads | reads |
+| `<project>/docs/session-log.md` | One line per past session, generated from git | reads | reads |
+| `<project>/tools/handoff_guard.py` | A guard that keeps HANDOFF from bloating | runs | runs |
+| Lessons vault (Obsidian) | Lesson drafts, rules | writes | writes |
+| Claude auto memory | Claude's private notes | yes | **cannot see** |
+| Antigravity Knowledge, plans in the conversation folder | Antigravity's private notes | **cannot see** | yes |
 
-Kāpēc tieši tā: Claude Code lasa `CLAUDE.md`, Antigravity lasa `AGENTS.md` un `GEMINI.md`.
-`AGENTS.md` ir kopīgais fails, un `CLAUDE.md` to importē ar rindu `@AGENTS.md`. Tā noteikumi
-nekad nesāk atšķirties, jo tie ir vienā failā. (Claude Code jaunākās versijas `AGENTS.md` lasa arī
-pats, bet tikai tad, ja `CLAUDE.md` nav, tāpēc imports ir drošāks.)
+Why this way: Claude Code reads `CLAUDE.md`; Antigravity reads `AGENTS.md` and `GEMINI.md`.
+`AGENTS.md` is the shared file, and `CLAUDE.md` imports it with the line `@AGENTS.md`. The rules
+can never drift apart, because they are in one file. (Recent Claude Code versions also read
+`AGENTS.md` on their own, but only when there is no `CLAUDE.md`, so the import is the safer choice.)
 
-## 2. Pirmā diena: uzstādīšana
+If you use only Claude Code, the method still works: skip the Antigravity column and keep your global
+rules directly in `~/.claude/CLAUDE.md`.
 
-Katram solim beigās ir pārbaude. Ja pārbaude nesakrīt, neej tālāk.
+## 2. Day one: installation
 
-**2.1. Rīki.** Claude desktop lietotne ar Code cilni, Antigravity, Git un Python 3.
-Windows: `winget install Git.Git` un `winget install Python.Python.3.12`.
-Pārbaude: jaunā PowerShell logā `git --version` un `python --version` atbild ar versiju. Ja `python`
-atver Microsoft Store vai neatbild, lieto `py` — Windows Python palaidēju; tad visās komandās `python` vietā raksti `py`.
+Each step ends with a check. If the check fails, do not move on.
 
-**2.2. Skilli abos rīkos.** Vienkāršākais ceļš ir viens skripts, kas iekopē skillus abās vietās:
+**2.1. Tools.** The Claude desktop app (Code tab) or Claude Code CLI, Antigravity, Git and Python 3.
+Windows: `winget install Git.Git` and `winget install Python.Python.3.12`. macOS: `brew install git python`.
+Check: in a new terminal, `git --version` and `python --version` print a version. On Windows, if
+`python` opens the Microsoft Store or does not answer, use `py` instead in every command.
+
+**2.2. Skills in both tools.** The simplest way is one script that copies the skills to both places:
 
 ```powershell
 git clone https://github.com/Johnicorn/johnicorn-skills "$HOME\johnicorn-skills"
@@ -58,188 +61,193 @@ git clone https://github.com/Johnicorn/johnicorn-skills "$HOME\johnicorn-skills"
 powershell -ExecutionPolicy Bypass -File "$HOME\johnicorn-skills\plugins\stafete\install.ps1"
 ```
 
-Skripts kopē piecus skillus uz `~/.claude/skills/` (Claude Code) un `~/.agents/skills/` (Antigravity).
-Pārbaude: jaunā sesijā katrā rīkā ieraksti `/` un sarakstā redzi `sesijas-sakums`.
-Ja Antigravity tos neredz, palaid skriptu vēlreiz ar `-Targets "$HOME\.gemini\config\skills"`.
-Atjaunināt: `git pull` repo mapē un palaid skriptu vēlreiz.
+The script copies five skills to `~/.claude/skills/` (Claude Code) and `~/.agents/skills/` (Antigravity).
+Check: in a new session in each tool, type `/` and find `relay-start` in the list. If Antigravity does
+not show them, run the script again with `-Targets "$HOME\.gemini\config\skills"`.
+To update: `git pull` in the repo folder and run the script again.
 
-Claude Code skillus var uzstādīt arī kā spraudni (tad tie atjaunojas paši), sk. `README.md`.
-Spraudņa skilli Claude sarakstā ir ar priekšvārdu, piem. `/stafete:sesijas-sakums`.
-Izvēlies vienu ceļu, citādi Claude redzēs katru skillu divreiz.
+You can also install the Claude Code side as a plugin, which updates itself (see `README.md`). Plugin
+skills carry a prefix in Claude, e.g. `/stafete:relay-start`. Pick one route for Claude, or every skill
+shows up twice.
 
-**2.3. Globālie noteikumi.** Atver Claude Code jebkurā mapē un saki: *"Iestati stafeti globāli."*
-Skills `stafetes-iestatisana` pajautās valodu, atslēgu mapi un vault ceļu, izveidos
-`~/.gemini/AGENTS.md` un pievienos importa rindu `~/.claude/CLAUDE.md`. Esošus failus tas
-nepārraksta: parāda, ko pievienotu, un gaida tavu OK.
-Pārbaude: jaunā sesijā abos rīkos pajautā *"Kādi globālie noteikumi tev ir ielādēti?"*
+**2.3. Global rules.** Open Claude Code in any folder and say: *"Set up the relay globally."* The
+`relay-setup` skill asks for your language, a keys folder and a vault path, creates
+`~/.gemini/AGENTS.md`, and adds the import line to `~/.claude/CLAUDE.md`. It never overwrites an
+existing file: it shows what it would add and waits for your OK.
+Check: in a new session in both tools, ask *"Which global rules do you have loaded?"*
 
-**2.4. Atslēgu mape.** Viena mape blakus projektiem, bet ne nevienā no tiem (piem.
-`C:\Projects\.secrets\`). Tikai tur. Ne projektā, ne vides mainīgajā, ne git, ne čatā.
+**2.4. Keys folder.** One folder next to your projects but not inside any of them (e.g.
+`C:\Projects\.secrets\`). Keys live only there. Not in a project, not in an environment variable, not in git, not in chat.
 
-**2.5. Mācību vault.** Saki: *"Iestati mācību vault."* Tad Obsidian → *Open folder as vault* → šī mape.
+**2.5. Lessons vault.** Say: *"Set up the lessons vault."* Then in Obsidian: *Open folder as vault* → that folder.
 
-## 3. Esošie Antigravity projekti
+## 3. Bringing existing projects in
 
-Katram projektam vienreiz, Claude Code vai Antigravity, projekta mapē: *"Iestati stafeti šim projektam."*
+Once per project, in Claude Code or Antigravity, in the project folder: *"Set up the relay for this project."*
 
-Skills apskata, kas jau ir (`GEMINI.md`, `.agents/rules/`, git), un izveido trūkstošo:
-`AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `atmina/`, `docs/session-log.md`, `tools/handoff_guard.py`.
-Ja projekts nav git repo, tas izdara `git init` un ar tavu OK vispirms komitē esošos failus kā bāzi
-(`projekts: sākotnējais stāvoklis`), lai stafetes faili un tavs iepriekšējais darbs nesajauktos.
-Ja Antigravity noteikumos (`.agents/rules/`) ir kaut
-kas, kas vajadzīgs arī Claude, tas piedāvā to pārnest uz `AGENTS.md`, jo Claude Code šo mapi nelasa.
-Pārnesto no `GEMINI.md` izņem, citādi Antigravity to lasītu divreiz.
-Pirmais HANDOFF bloks apraksta, kas projektā ir tagad. Nezināmo tas atzīmē kā nezināmu.
+The skill looks at what is already there (`GEMINI.md`, `.agents/rules/`, git) and creates what is
+missing: `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `memory/`, `docs/session-log.md`,
+`tools/handoff_guard.py`. If the project is not a git repo, it runs `git init` and, with your OK, first
+commits the existing files as a baseline (`project: baseline before relay`), so your earlier work and
+the relay files do not mix. If the Antigravity rules (`.agents/rules/`, `GEMINI.md`) hold something
+Claude also needs, it offers to move that into `AGENTS.md`, because Claude Code does not read those
+files. Whatever moves is removed from `GEMINI.md`, otherwise Antigravity would load it twice.
+The first HANDOFF block describes what the project contains now. Anything unknown is marked unknown.
 
-Pārbaude: `python tools/handoff_guard.py HANDOFF.md --field-regex "NĀKAMAIS"` saka `OK`, un
-`git log` rāda commit `stafete: iestatīšana`.
+Check: `python tools/handoff_guard.py HANDOFF.md --field-regex "NEXT:"` prints `OK`, and `git log`
+shows the commit `relay: setup`.
 
-## 4. Sesijas cikls
+## 4. The session cycle
 
-| Brīdis | Ko saki aģentam | Kas notiek |
+| Moment | What you say | What happens |
 |---|---|---|
-| Sākums | *"Lasi HANDOFF.md un turpini."* | `sesijas-sakums`: izlasa, pārbauda git, 5 rindās pasaka, kur esam, kas nesakrīt, ko iesaka |
-| Uzdevums | *"Dari NĀKAMAIS (1)"* vai savu uzdevumu | Pirmā atbilde ir plāns ar "pabeigts, kad". Maksas, publicēšana vai neatgriezenisks solis — gaida tavu OK |
-| Darbs | — | Commit pēc katras pabeigtas fāzes. Push tikai, kad tu palūdz |
-| Beigas | *"Nodod darbu."* | `sesijas-nodosana`: jauns HANDOFF bloks, session-log, sargs, mācības, commit. Iedod frāzi nākamajai sesijai |
+| Start | *"Read HANDOFF.md and continue."* | `relay-start` reads, checks git, and says in 5 lines where we are, what does not add up, what it recommends |
+| Task | *"Do NEXT (1)"* or your own task | The first reply is a plan with "done when". A paid, publishing or irreversible step waits for your OK |
+| Work | — | A commit after each finished phase. Push only when you ask |
+| End | *"Hand off."* | `relay-handoff`: new HANDOFF block, session log, guard, lessons, commit. It gives you the phrase for the next session |
 
-Trīs ieradumi, kas tur visu kopā:
-- **Viens uzdevums = viena sesija.** Jauna, nesaistīta tēma ir jauna sesija. Ja saruna kļuvusi gara
-  vai aģents sāk aizmirst un atkārtoties, *"Nodod darbu"* un sāc jaunu sesiju ar HANDOFF.
-  Jāņa mērījumā 80 % desktop sesiju tēriņa radās brīžos, kad konteksts bija pāri 300 tūkstošiem tokenu.
-- **Vienā mapē vienlaikus strādā viens aģents.** Pirms pārslēdzies uz otru rīku, pirmais nodod darbu un komitē.
-- **Nekomitētas izmaiņas, ko HANDOFF neapraksta, nav pamestas.** Aģents jautā, pirms turpina.
+Three habits hold it all together:
+- **One task = one session.** A new, unrelated topic is a new session. When a conversation gets long,
+  or the agent starts forgetting and repeating itself, say *"Hand off"* and start fresh from HANDOFF.
+  In the author's measurement, 80 % of desktop-session spend happened while the context was above
+  300 thousand tokens.
+- **One agent per folder at a time.** Before you switch tools, the first agent hands off and commits.
+- **Uncommitted changes that HANDOFF does not describe are not abandoned.** The agent asks before it continues.
 
-## 5. Aģentu maiņa un lomu dalījums
+## 5. Switching agents and splitting roles
 
-Rīku var mainīt jebkurā brīdī, ja iepriekšējā sesija beidzās ar nodošanu. HANDOFF rinda
-**NĀKAMĀ VIDE** saka, kurš rīks iesakāms nākamajam solim un kāpēc.
+You can switch tools at any point, as long as the previous session ended with a handoff. The HANDOFF
+line **NEXT TOOL** says which tool suits the next step and why.
 
-Jāņa ieteikums: plānošana ar Gemini, izpilde ar Claude Code. Tas strādā tikai tad, ja plāns nonāk
-failā. Plāns, kas palicis čatā vai Antigravity sarunas mapē, otram aģentam neeksistē. Tāpēc:
+One split that works for the author: plan with Gemini, build with Claude Code. It only works when the
+plan lands in a file. A plan left in chat or in Antigravity's conversation folder does not exist for
+the other agent. So:
 
-| Posms | Kur | Kas paliek repo |
+| Stage | Where | What stays in the repo |
 |---|---|---|
-| Izpēte | NotebookLM (avoti, tīmeklis) | `docs/izpete/<tēma>.md`: secinājumi ar avotu saitēm. Aģenti NotebookLM neredz |
-| Plāns | Antigravity (Gemini) | `docs/plani/<datums>-<tēma>.md`: soļi, izmaksas, "pabeigts, kad", ko darīt, ja iestrēgst |
-| Izpilde | Claude Code | Kods, commit pēc fāzes, HANDOFF |
-| Pārbaude | Otrs rīks, ne tas, kurš rakstīja | `docs/parbaudes/<datums>-<rīks>.md` |
-| Mācības | Abi | Vault iesūtne |
+| Research | e.g. NotebookLM (sources, web) | `docs/research/<topic>.md`: findings with source links. Agents cannot see NotebookLM |
+| Plan | Antigravity (Gemini) | `docs/plans/<date>-<topic>.md`: steps, costs, "done when", what to do if stuck |
+| Build | Claude Code | Code, a commit per phase, HANDOFF |
+| Review | The other tool, not the one that wrote the code | `docs/reviews/<date>-<tool>.md` |
+| Lessons | Both | The vault inbox |
 
-## 6. Krusta pārbaude
+## 6. Cross-review
 
-Lai otrs aģents pārbauda pirmā darbu, atver otru rīku un saki: *"Pārbaudi iepriekšējā aģenta darbu."*
-Skills `krusta-parbaude` ņem darba apjomu no HANDOFF (no sesijas sākuma commit līdz tagad), katru
-apgalvojumu "izdarīts un pārbaudīts" un katru plāna kritēriju atkārto pats un dod spriedumu:
-**apstiprināts**, **atspēkots** vai **nepārbaudāms**. Tas meklē arī to, ko neviens neapgalvoja:
-izmaiņas ārpus plāna, izdzēstus vai vājinātus testus, atslēgas diff. Pārbaudītājs neko nelabo; labojumi
-ir nākamās sesijas darbs.
+To have one agent check the other's work, open the other tool and say: *"Review the previous agent's work."*
+The `relay-review` skill takes the scope from HANDOFF (from the session's start commit to now). For
+every "done and verified" claim and every plan check, it re-runs the check itself and gives a verdict:
+**confirmed**, **refuted** or **unverifiable**. It also looks for what nobody claimed: changes outside
+the plan, deleted or weakened tests, keys in the diff. The reviewer fixes nothing; fixes are the next
+session's work.
 
-Kāpēc cits rīks: cits modelis redz citas kļūdas. Darbs, kas atbilst specifikācijai, vēl nav darbs bez kļūdām.
+Why a different tool: a different model sees different mistakes. Work that meets the spec is not yet
+work without bugs.
 
-## 7. Atmiņa: kur kas glabājas
+## 7. Memory: what goes where
 
-| Kas | Kur | Noteikums |
+| What | Where | Rule |
 |---|---|---|
-| Kā strādāt (noteikumi) | `AGENTS.md` | Īsi. Ja kāds noteikums vajadzīgs tikai vienam failu tipam, tas nav šeit |
-| Kur esam tagad | `HANDOFF.md` | Viens bloks, aizstāj katru sesiju, ≤150 rindas |
-| Kas noticis agrāk | `docs/session-log.md` + `git show <commit>:HANDOFF.md` | Ģenerē no git, ar roku neraksta |
-| Fakti un lēmumi uz ilgu laiku | `atmina/` | Tikai tavs apstiprināts vai aģenta pārbaudīts fakts, ar `[datums · avots]` |
-| Mācības | Vault iesūtne | Melnraksts; likums tikai pēc tavas ratifikācijas |
-| Atslēgas | Atslēgu mape | Nekad nevienā no augstāk minētajiem |
+| How to work (rules) | `AGENTS.md` | Short. A rule for one file type only does not belong here |
+| Where we are now | `HANDOFF.md` | One block, replaced every session, ≤150 lines |
+| What happened before | `docs/session-log.md` + `git show <commit>:HANDOFF.md` | Generated from git, never written by hand |
+| Long-lived facts and decisions | `memory/` | Only facts you confirmed or an agent verified, with `[date · source]` |
+| Lessons | Vault inbox | A draft; a rule only after your ratification |
+| Keys | Keys folder | Never in any of the above |
 
-Galvenais atmiņas likums: **atmiņā nonāk tikai fakts ar izcelsmi.** Aģenta minējums, kas
-ierakstīts atmiņā, nākamajā sesijā izskatās pēc fakta, un kļūda sāk vairoties.
+The main memory rule: **only a fact with a source goes into memory.** An agent's guess written into
+memory looks like a fact in the next session, and the error starts to multiply.
 
-## 8. HANDOFF sīkāk
+## 8. HANDOFF in detail
 
-Šablons ir `skills/stafetes-iestatisana/templates/HANDOFF.md`. Bloka daļas:
+The template is `skills/relay-setup/templates/HANDOFF.md`. The parts of the block:
 
-- **Virsraksts** `## Pašreizējais stāvoklis · datums · rīks un modelis`: kurš rakstīja un kad.
-- **Sesija sākās no** `<hash>`: pēdējais commit, kas mainīja HANDOFF pirms šīs sesijas
-  (`git log -1 --format=%h -- HANDOFF.md`). Pārbaudītājs no tā zina, kuru darbu skatīt (`git diff <hash>..HEAD`).
-- **Izdarīts un pārbaudīts** (ar pārbaudi) un **Nav pabeigts vai nav pārbaudīts**: atsevišķi, lai
-  nepārbaudītais neizskatās pēc fakta.
-- **Lēmumi un fakti**: kas izlēma, kad, citāts.
-- **Atvērts vai bloķēts**: precīza komanda un kas to atteica.
-- **NĀKAMAIS**, **NĀKAMĀ VIDE**, **PĀRBAUDE**, **MĀCĪBAS** (vault fails vai "nav").
-- Pēdējā rinda `ARCHIVE SENTINEL`: zem tās neko nepievieno.
+- **Heading** `## Current state · date · tool and model`: who wrote it and when.
+- **Session started at** `<hash>`: the last commit that changed HANDOFF before this session
+  (`git log -1 --format=%h -- HANDOFF.md`). A reviewer uses it to see which work to check (`git diff <hash>..HEAD`).
+- **Done and verified** (with the check) and **Not done or not verified**: kept apart so the
+  unchecked part never looks like a fact.
+- **Decisions and facts**: who decided, when, a quote.
+- **Open or blocked**: the exact command and what refused it.
+- **NEXT**, **NEXT TOOL**, **REVIEW**, **LESSONS** (vault file or "none").
+- The last line, `ARCHIVE SENTINEL`: nothing goes below it.
 
-Kāpēc viens bloks un sargs: Jāņa projektā HANDOFF izauga līdz 492 KB, jo norādi
-"atjauno augšējo bloku" aģenti saprata kā "pievieno jaunu bloku". Katra sesija vilka sev līdzi
-visu vēsturi. Sargs `tools/handoff_guard.py` krīt, ja `## ` virsrakstu nav tieši viens,
-ja fails pārsniedz 150 rindas vai 16 KB, vai ja trūkst `NĀKAMAIS` vai sentineļa. Ja sargs krīt, labo
-HANDOFF, ne sargu.
+Why one block and a guard: in one of the author's projects HANDOFF grew to 492 KB, because agents read
+"update the top block" as "add a new block". Every session dragged the whole history along. The guard
+`tools/handoff_guard.py` fails unless there is exactly one `## ` heading, if the file exceeds 150 lines
+or 16 KB, or if `NEXT:` or the sentinel is missing. When the guard fails, fix HANDOFF, not the guard.
 
-## 9. Mācības caur Obsidian
+## 9. Lessons through Obsidian
 
 ```
-sesija ──► kļūda / labojums / pārsteigums
+session ──► error / correction / surprise
               │
-              ├── jau ir likums? ──► viena pierādījuma rinda  inbox/_pieradijumi.md
-              └── nav ──────────────► melnraksts  inbox/<datums>-<nosaukums>.md  (status: draft)
+              ├── already a rule? ──► one evidence row  inbox/_evidence.md
+              └── no ───────────────► draft  inbox/<date>-<name>.md  (status: draft)
                                           │
-              ratifikācija (atsevišķa sesija vault mapē, tu izlem katru grupu)
+              ratification (a separate session in the vault folder; you decide each group)
                                           │
-              ├── jauns likums / papildinājums ──► likumi/<tēma>.md + rinda _likumi.md (≤20)
-              └── noraidīts ─────────────────────► macibas/ ar iemeslu
+              ├── new rule / extension ──► rules/<topic>.md + a line in _rules.md (≤20)
+              └── rejected ──────────────► lessons/ with a reason
                                           │
-              likums, kas jāzina katrā sesijā ──► viena rinda ~/.gemini/AGENTS.md (ar tavu OK)
+              a rule every session must know ──► one line in the global rules (with your OK)
 ```
 
-- **Ierakstīt:** to dara `sesijas-nodosana` automātiski (caur `macibu-cilpa`), ja sesijā radās mācība.
-  Var arī tūlīt: *"Ieraksti mācību: …"*.
-- **Ratificēt:** reizi nedēļā vai kad iesūtnē ir ~10 melnraksti. Atver aģentu vault mapē un saki
-  *"Ratificē mācības."* Aģents sagrupē un iesaka, tu izlem. Bez tava vārda nekas nekļūst par likumu.
-- **Kāpēc rādītājs ar griestiem 20:** noteikumi, kas ielādējas katrā sesijā, ir ierobežots budžets.
-  Divdesmit asi likumi strādā labāk nekā simts izplūduši.
-- Obsidian ir skats: tajā ērti lasīt, meklēt un sekot saitēm `[[...]]`. Faili ir parasts markdown,
-  un aģenti tos raksta tieši.
+- **Record:** `relay-handoff` does it automatically (through `relay-lessons`) when the session taught
+  something. You can also say it right away: *"Record a lesson: …"*.
+- **Ratify:** once a week, or when the inbox holds about 10 drafts. Open the agent in the vault folder
+  and say *"Ratify lessons."* The agent groups and recommends; you decide. Nothing becomes a rule without your word.
+- **Why an index capped at 20:** the rules that load in every session are a limited budget. Twenty
+  sharp rules work better than a hundred vague ones.
+- Obsidian is the viewer: easy to read, search and follow `[[...]]` links. The files are plain
+  markdown, and agents write them directly.
 
-## 10. Noteikumi un to cēloņi
+## 10. The rules and where they came from
 
-Katrs globālais noteikums radās no reāla gadījuma. Cēlonis palīdz atcerēties, kāpēc noteikums nav jāapiet.
+Every global rule comes from a real case. Knowing the cause makes it easier not to route around the rule.
 
-| Noteikums | Kāpēc (Jāņa pieredze) |
+| Rule | Why (from the author's practice) |
 |---|---|
-| Publicē tikai build mapi, nekad visu projektu | Publicējot visu mapi, publiskā lapā nonāca fails ar dzīvām API atslēgām |
-| Atslēgas tikai vienā mapē | Novecojusi atslēga vidē aizēnoja derīgo, un kļūda "API key not valid" parādījās uz derīgas atslēgas |
-| Maksas izsaukums tikai ar OK konkrētai partijai | Attēli caur citu, neapstiprinātu API maksāja četras reizes dārgāk nekā caur apstiprināto ceļu |
-| Ja atļauja atteikta, apstājies | Aģenti, kam atteica darbību, to apgāja ar skripta failu vai citu komandu |
-| Viens zars, commit pēc katras fāzes | Sesijas, kas katra veidoja savu zaru, sadalīja projektu slēptās paralēlās versijās |
-| Paveikto raksti tikai pēc pārbaudes | Nepārbaudīts HANDOFF apgalvojums tika pateikts cilvēkam kā fakts un izjauca uzticību |
-| HANDOFF viens bloks, sargs pirms commit | 492 KB HANDOFF (8. sadaļa) |
-| Viens uzdevums = viena sesija | 80 % desktop sesiju tēriņa radās pie konteksta pāri 300 tūkstošiem tokenu |
-| Palīga vai cita aģenta atbilde ir hipotēze | Princips, ne gadījums: pārliecināts teksts izskatās vienādi, vai tas ir patiess vai ne |
+| Publish only a build folder, never a whole project | Publishing a whole folder once put a file with live API keys on a public site |
+| Keys in one folder only | A stale key in the environment shadowed the valid one, and "API key not valid" appeared on a valid key |
+| A paid call only with an OK for that batch | Images through an unapproved API cost four times more per image than the approved route |
+| If a permission is denied, stop | Agents that were refused an action did it anyway through a script file or another command |
+| One branch, a commit after each phase | Sessions that each opened their own branch split a project into hidden parallel versions |
+| Write "done" only after a check | An unchecked HANDOFF claim was passed on to the human as fact and broke trust |
+| One HANDOFF block, guard before commit | The 492 KB HANDOFF (section 8) |
+| One task = one session | 80 % of desktop-session spend happened above 300 thousand tokens of context |
+| A helper's or another agent's answer is a hypothesis | A principle, not a case: confident text looks the same whether it is true or not |
 
-Pilns noteikumu teksts: `skills/stafetes-iestatisana/templates/globalais-AGENTS.md`.
+Full rules text: `skills/relay-setup/templates/global-AGENTS.md`.
 
-## 11. Ja kaut kas noiet greizi
+## 11. When something goes wrong
 
-1. **Apturi** aģentu (Stop poga vai `Esc`). Neļauj tam cilpot.
-2. **Sašaurini:** viens solis, kura rezultātu var uzreiz pārbaudīt.
-3. **Liec izskaidrot** cilvēka valodā, ko tas dara un kā to pārbaudīs, pirms turpina.
-4. **Plāns pirms koda:** sarežģītai problēmai vispirms izpēte un plāns, tad izpilde.
-5. **Atgriez failus ar git:** `git diff` parāda izmaiņas, `git restore <fails>` atgriež pēdējo commit.
-   Tāpēc commit pēc katras fāzes.
-6. **Jauna sesija + HANDOFF**, ja aģents sācis aizmirst. Tas ir lētāk nekā turpināt.
-7. Ja tā pati kļūda atkārtojas otrreiz, apstājies un pieraksti mācību.
+1. **Stop** the agent (the Stop button or `Esc`). Do not let it loop.
+2. **Narrow it down:** one step whose result can be checked right away.
+3. **Ask it to explain** in plain words what it is doing and how it will check it, before it goes on.
+4. **Plan before code:** for a hard problem, research and plan first, then build.
+5. **Restore files with git:** `git diff` shows the changes, `git restore <file>` returns the last commit.
+   That is why you commit after every phase.
+6. **New session + HANDOFF** when the agent starts forgetting. It is cheaper than pushing on.
+7. If the same error happens twice, stop and record a lesson.
 
-## 12. Nākamais līmenis (kad pamati strādā)
+## 12. The next level (once the basics work)
 
-Jāņa paša vidē daļu no šī dara automātika, ne atmiņa: Claude Code hooks pie sesijas sākuma
-atgādina par karti un iesūtni, pēc HANDOFF labojuma atgādina par mācībām, un konteksta sargs
-pasaka, kad laiks nodot darbu. Lēti palīgi (subagents) dara plašo lasīšanu. Noteikumi, kas attiecas
-tikai uz noteiktiem failiem (testi, skripti), ielādējas tikai tad, kad aģents strādā ar tiem
-(`.claude/rules/` ar `paths:`). Antigravity arī ir hooks (`.agents/hooks.json`). To visu ir vērts
-ieviest tikai tad, kad sesijas cikls jau ir ieradums.
+In the author's own setup, part of this is done by automation rather than memory: Claude Code hooks
+remind about the inbox at session start and about lessons after a HANDOFF edit, and a context guard
+says when it is time to hand off. Cheap helpers (subagents) do the wide reading. Rules that apply only
+to certain files (tests, scripts) load only when the agent works with those files (`.claude/rules/`
+with `paths:`). Antigravity has hooks too (`.agents/hooks.json`). Add these only once the session
+cycle is a habit.
 
-## 13. Zināmie ierobežojumi (godīgi)
+## 13. Known limits (honestly)
 
-- Antigravity ceļi (`~/.gemini/AGENTS.md`, `~/.agents/skills/`) ir no Antigravity dokumentācijas
-  2026-12-17. Uz īstas Antigravity instalācijas tie šajā versijā vēl nav pārbaudīti. Pēc
-  uzstādīšanas izpildi 2. sadaļas pārbaudes.
-- Vai `agy plugin install` saprot šī repo spraudņa formātu, nav pārbaudīts; tāpēc ir kopēšanas skripts.
-- Antigravity plāni un piezīmes glabājas ārpus projekta mapes (pēc trešo pušu aprakstiem), tāpēc
-  tie nav kopīga atmiņa.
-- Sargs prasa Python. Bez Python `sesijas-nodosana` pārbauda HANDOFF formu ar roku.
+- The Antigravity paths (`~/.gemini/AGENTS.md`, `~/.agents/skills/`) come from Antigravity's
+  documentation as of 2026-12-17. In this version they have not been tried on a real Antigravity
+  install. After installing, run the checks in section 2.
+- Whether `agy plugin install` understands this repository's plugin layout is untested; that is why
+  there is a copy script.
+- Antigravity keeps its plans and notes outside the project folder (per third-party write-ups), so
+  they are not shared memory.
+- The guard needs Python. Without Python, `relay-handoff` checks the HANDOFF shape by hand.
+- Other agents that read `AGENTS.md` and `SKILL.md` may work with this method too, but only Claude Code
+  and Antigravity were in scope.

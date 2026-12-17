@@ -1,29 +1,18 @@
 {
   "name": "johnicorn-skills",
-  "description": "Johnicorn's Claude Code skills — Latvian-first, data-viz-first, built in real client work",
-  "version": "1.0.0",
+  "description": "Agent workflow skills by Johnicorn, built and tested in real client work",
+  "version": "2.0.0",
   "owner": { "name": "Jānis Patmalnieks" },
   "plugins": [
-    {
-      "name": "lv-antislop",
-      "displayName": "LV Antislop",
-      "source": "./plugins/lv-antislop",
-      "description": "Universal Latvian de-slop filter: publicistika-register prompt skill + deterministic B1/B2/B3 gate (spelling, form-existence, agreement, style manifest)",
-      "version": "2.1.0",
-      "author": { "name": "Jānis Patmalnieks" },
-      "license": "MIT",
-      "keywords": ["latvian", "latviešu", "nlp", "writing", "de-slop", "style"],
-      "category": "writing"
-    },
     {
       "name": "stafete",
       "displayName": "Stafete",
       "source": "./plugins/stafete",
-      "description": "Agent relay for Claude Code + Google Antigravity on one project: session start, one-block HANDOFF with a guard, cross-agent review, lessons loop through an Obsidian vault (Latvian)",
-      "version": "0.1.0",
+      "description": "Agent relay: Claude Code and Google Antigravity take turns on one project without losing the thread. Session start, one-block HANDOFF with a guard, cross-agent review, and a lessons loop through an Obsidian vault",
+      "version": "0.2.0",
       "author": { "name": "Jānis Patmalnieks" },
       "license": "MIT",
-      "keywords": ["handoff", "antigravity", "multi-agent", "obsidian", "latvian", "latviešu", "workflow"],
+      "keywords": ["handoff", "multi-agent", "antigravity", "agents-md", "session-memory", "code-review", "obsidian", "workflow"],
       "category": "productivity"
     }
   ]
