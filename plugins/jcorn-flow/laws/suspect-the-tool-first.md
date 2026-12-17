@@ -24,7 +24,7 @@ Instruments have their own bugs: animation, hidden windows, stale caches, memory
 - Check the load of the machine (free memory, process count, timeouts) before you blame the code or the user.
 
 ## Cases (anonymized, dated)
-- **2026-08-22 · a client web app.** A browser-automation audit tool (71 checks, measured) gave 9 FAILs on its first run. Checking each against the code showed 5 of the 9 were noise in the tool itself (a time-zone conversion, a measurement taken before a 180 ms transition ended, a pattern that could not tell a local variable from an action). A green and a red table are equally untrustworthy until checked both ways.
+- **2026-08-22 · a client web app.** A browser-automation audit tool (71 checks, measured) gave 9 FAILs on its first run. Checking each against the code showed that several of them were noise in the tool itself, not problems in the app (a time-zone conversion, a measurement taken before a 180 ms transition ended, a pattern that could not tell a local variable from an action). A green and a red table are equally untrustworthy until checked both ways.
 - **2026-09-16 · a personal website.** A headless measurement said a tab bar jumped 500 to 1200 px after a click (measured). The page used smooth scrolling and the "before" value was read in the middle of the animation. With instant scrolling the jump was 0 px; the real shifts were elsewhere, 5 to 140 px (measured).
 - **2026-11-17 · an unattended agent run.** A full test run reported 109 errors (measured). The cause was that a process could not start with about 1 to 3 GB of free memory. A re-run showed 0 errors. It was environment noise, not code.
 

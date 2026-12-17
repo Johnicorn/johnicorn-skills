@@ -8,8 +8,9 @@
 ## My settings
 - Language for talking to me: {{English}}.
 - Keys folder: `{{next to your projects, not inside any of them}}`.
-- Lessons vault: `{{full path}}` — or `none` (the lessons loop is off).
+- Lessons vault: `{{full path of the vault folder, or the word none}}` (none = the lessons loop is off).
 - Method folder (handbook, laws, rules): `{{~/.jcorn-flow}}`.
+<!-- Setup replaces every {{~/.jcorn-flow}} below with the full path of the method folder. -->
 
 ## 2. Talking to me
 - Ask in plain words: what is at stake, what you need from me, your recommendation with a reason.

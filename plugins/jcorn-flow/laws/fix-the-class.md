@@ -26,7 +26,7 @@ A fix in one file leaves the same defect in its neighbours. A number corrected i
 ## Cases (anonymized, dated)
 - **2026-11-12 · an outreach pipeline.** A warning "removed from research but still scheduled" was added to one "do not send" list. The same shape was not carried to the other such lists. A scheduled message to such a recipient stayed without warning. An independent checker found it; 37 tests did not.
 - **2026-11-13 · a content pipeline.** One script ran over all of a user's analyses and showed that the problem touched every lesson, not just the one reported. A class check is cheap.
-- **2026-11-13 · a client website.** A test held a deliberate copy of generator logic. It broke a second time for the same reason (first on 2026-09-08, again on 2026-11-13). Searching for tests that recompute the generator output, before the full run, saves a 40-minute cycle (estimated by the author).
+- **2026-11-13 · a client website.** A test held a deliberate copy of generator logic. It broke a second time for the same reason (first on 2026-09-08, again on 2026-11-13). Searching for tests that recompute the generator output, before the full run, saves a 40-minute cycle (carried over from the source note).
 - **2026-11-19 · a client website.** An external model read the site language by language. A missing sentence turned out to be absent in all 8 languages; the model had noticed it in five. A free mechanical check across every language file found more than the model did.
 
 ## Related

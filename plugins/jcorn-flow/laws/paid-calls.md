@@ -27,7 +27,7 @@ A paid call that fails still costs money. A vendor can accept a parameter and si
 - **2026-11-17 · a shared paid account.** Balance before minus balance after showed about 77 credits (about $0.39) that the author's own tasks did not report. Another consumer shared the account. Lesson: measure your own spend per task; use the balance difference as a check only. (Carried over from the lesson.)
 - **2026-11-20 · a content pipeline.** A check on one page with already-known numbers cost at most $0.006 and held back a batch of about $2.50, because the run status said "succeeded" while the data fields held an error. (Carried over; the batch price is the lesson's own estimate.)
 - **2026-12-02 · a web product.** Lowering an output limit from 900 to 600 to fit the approved amount cut 5 of 9 answers and still cost $0.0824. Lesson: lower a limit only to the measured maximum plus a margin, never below it. (Measured.)
-- **2026-12-04 · a cross-check model.** The vendor's batch price for input doubled from 1 to 2 USD per million tokens from 1 December. The scripts kept the old constant, so the ledger was 2x too low. The fix is one dated price table that the guard checks. (Carried over from the lesson.)
+- **2026-12-02 · a paid model API in a content pipeline.** The vendor's batch price for input doubled from 1 to 2 USD per million tokens from 1 December. The scripts kept the old constant, so the ledger was 2x too low. The fix is one dated price table that the guard checks. (Carried over from the lesson.)
 
 ## Related
 - [L1 · A check proves only what it can catch](check-can-fail.md)

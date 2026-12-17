@@ -10,12 +10,18 @@ project, see where the previous session stopped, and continue. Everything agents
 Tool-private memory (Claude auto memory, Antigravity Knowledge) is never the shared memory.
 
 **Where the files are.** Templates: this skill's `templates/`. Guard: `scripts/handoff_guard.py`.
-Handbook and laws: `METHOD.md` and `laws/` in the plugin root (two folders above this skill) — or
-already in `~/.jcorn-flow/` if the human ran the install script.
+Handbook and laws: already in `~/.jcorn-flow/` if the human ran the install script (README, install A);
+with the plugin install (README, install B) they are `METHOD.md` and `laws/` in the plugin root, two
+folders above this `SKILL.md`. If neither exists, ask the human to run the install script.
 
 In templates, `{{…}}` marks a value: replace it, braces included; if you cannot fill it, write "none"
 or "unknown". **Never overwrite an existing file:** show what you would add and add it only after OK.
 Talk to the human in their language; write shared files in the project's language.
+
+**Permission prompts are expected:** Claude Code asks before writing into `~/.claude/` (rules, agents,
+CLAUDE.md). The human approves them. If one is refused, do not write it another way: show the human
+the file's full content and its target path so they can place it themselves, and list it under
+"not done" in your report.
 
 ## Mode "global" (once per computer)
 
@@ -24,10 +30,13 @@ Talk to the human in their language; write shared files in the project's languag
    `winget install Python.Python.3.12`; macOS: `brew install git python`). Do not install without OK.
 2. **Settings — one question:** their language; a keys folder (next to their projects, not inside any
    of them); the lessons vault path or "none"; which tools they use (Claude Code, Antigravity, both).
-   Write full paths, no `~`, forward slashes.
-3. **Method folder** `~/.jcorn-flow/` (full path in files). Copy, if missing: `METHOD.md`, `laws/`,
-   this skill's `templates/rules/` → `rules/`, and `templates/dated-choices.md`. If the folder exists,
-   compare and show what differs; update only after OK.
+   In the settings and the `{{…}}` placeholders write full paths (no `~`), with forward slashes. The
+   one exception is the import line in step 5, which Claude Code resolves itself: `@~/.gemini/AGENTS.md`.
+3. **Method folder** `~/.jcorn-flow/` (full path in files). If the install script already filled it,
+   check it and go on. Otherwise copy: `METHOD.md` and `laws/` from the plugin root (the folder two
+   levels above this `SKILL.md`), this skill's `templates/rules/` → `~/.jcorn-flow/rules/` (Antigravity
+   reads the rules from there), and `templates/dated-choices.md` → `~/.jcorn-flow/dated-choices.md`.
+   If files exist, compare and show what differs; update only after OK.
 4. **The map.** Antigravity used → the shared file is `~/.gemini/AGENTS.md`. Claude Code only → the map
    goes straight into `~/.claude/CLAUDE.md` (skip the import in step 5).
    - Missing: create it from `templates/global-AGENTS.md` and fill in the settings.
@@ -53,8 +62,8 @@ Talk to the human in their language; write shared files in the project's languag
    exist. Read them. Claude Code does not read `GEMINI.md` or `.agents/rules/`.
 2. **Git and a baseline commit.** Method files are committed separately from existing work.
    - No repo: `git init`, then `.gitignore` from `templates/gitignore` (if one exists, append the
-     missing key lines). Check that no key files are among the files. Then, with OK, commit the
-     existing files: `project: baseline`.
+     missing key lines). Check that no key files are among the files. If the folder already had files,
+     commit them with OK as `project: baseline`; an empty folder has no baseline — skip it.
    - Repo with uncommitted changes: ask whether to commit them as the baseline or leave them. Never
      commit them without OK. Stay on the current branch.
 3. **AGENTS.md.** Missing: create from `templates/AGENTS.md`, taking the description from existing
@@ -68,7 +77,8 @@ Talk to the human in their language; write shared files in the project's languag
 6. **Memory.** No `memory/`: create `memory/00-index.md` from `templates/memory-00-index.md`, plus
    `memory/10-facts.md` and `memory/20-decisions.md` with a heading only.
 7. **HANDOFF.** Create `HANDOFF.md` from `templates/HANDOFF.md`. "Session started at" = "none (first
-   session)". First block: verified facts only (git log, files, what the human calls the next step);
+   session)"; from the first handoff on it is the hash `git log -1 --format=%h -- HANDOFF.md` gives
+   (in the first session: the setup commit). First block: verified facts only (git log, files, what the human calls the next step);
    REVIEW "none (no code changed)", NEXT TOOL "any", LESSONS "none". Create `docs/session-log.md` from
    `templates/session-log.md`.
 8. **Roadmap.** Ask: "Will this project take several sessions?" Yes → `ROADMAP.md` from

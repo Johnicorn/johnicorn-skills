@@ -26,7 +26,7 @@ A session has a limited context. When the plan does not split the work, the cont
 
 ## Cases (anonymized, dated)
 - **2026-11-13 · a client website.** A single session was promised six design mockups. One of six was built, because the context estimate was too low. Promise only what fits with a reserve and name the rest as the next session.
-- **2026-11-15 · a research and design job.** "Plan, then build after approval" was one session. By the time of the approval the context was already about 430K (as reported in the author's note). Reading files and nine full-size photos had used it. Plan and build should have been two sessions.
+- **2026-11-15 · a research and design job.** "Plan, then build after approval" was one session. By the time of the approval the context was already about 430K (carried over from the source note). Reading files and nine full-size photos had used it. Plan and build should have been two sessions.
 - **2026-11-19 · a content pipeline.** An audit session ran out of context (about 400K) in the middle of its paid batches, with 1 of 4 done. Paid batches go first once approved, or the reading and the paid part go in two sessions.
 
 ## Related

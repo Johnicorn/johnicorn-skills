@@ -12,7 +12,8 @@ it has is the repository files and git. Write so that it can continue without gu
 
 1. **Stop.** Finish or pause the current step; do not start a new one. Commit finished work as a phase.
 2. **Collect facts** (not from memory):
-   - start point: `git log -1 --format=%h -- HANDOFF.md` (the last commit that changed HANDOFF);
+   - start point: `git log -1 --format=%h -- HANDOFF.md` (the last commit that changed HANDOFF; in a
+     project's first session, the setup commit);
    - `git status --short`, `git log --oneline <start>..HEAD`, `git diff --stat <start>`;
    - if HANDOFF will say tests or checks pass, run them **now**, after the last change.
 3. **Lessons.** If the session taught something and the map's "Lessons vault" is not `none`, record it

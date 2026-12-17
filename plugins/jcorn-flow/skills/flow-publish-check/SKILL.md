@@ -18,7 +18,9 @@ Full text: `~/.jcorn-flow/METHOD.md`, section 7.
    and ask once for the names to put in it (clients, people, private projects, domains). Never write
    that list into the repo you are publishing.
 3. **Scan.**
-   `python <this skill>/scripts/publish_check.py <payload> --list <words file>`
+   `python <skill folder>/scripts/publish_check.py <payload> --list <words file>`, where `<skill folder>`
+   is the folder this `SKILL.md` is in (e.g. `~/.claude/skills/flow-publish-check/` after the install script,
+   or the plugin's `skills/flow-publish-check/`)
    (Windows: `py` if `python` does not answer). Add `--exclude <glob>` only for files that legitimately
    contain patterns (e.g. this scanner's own templates) and scan those by hand.
    - exit **2** = the list failed its positive control (a `sample:` its patterns do not match) — fix the

@@ -5,7 +5,7 @@ and research tools with AI coding agents — written down so anyone can adopt it
 **Claude Code** and **Google Antigravity**, alone or taking turns on the same project.
 
 It has three parts:
-- **[METHOD.md](METHOD.md)** — the handbook: 20 numbered sections, from "plan before work" to
+- **[METHOD.md](METHOD.md)** — the handbook: 21 numbered sections (0–20), from "plan before work" to
   unattended runs, with the measured reasons behind the rules.
 - **[laws/](laws/_index.md)** — 15 ratified core laws (each with why, how to apply, and dated,
   anonymized cases) and [field notes](laws/field-notes.md) for domains such as reviews, publishing,
@@ -94,9 +94,12 @@ Read [METHOD.md](METHOD.md) section 0 first: six ideas, two minutes.
 
 Version 1.0 (2026-12-17). Replaces the earlier `stafete` plugin (the session relay), which is now
 section 9 of the method and the skills `flow-start`, `flow-handoff`, `flow-review`, `flow-lessons`.
-The relay skills were tried end to end by fresh Claude Code agents in throwaway projects; nothing has
-yet been run on a real Antigravity install — the Antigravity paths come from its documentation
-(December 2026). Reports and fixes are welcome.
+On 2026-12-17 a fresh Claude Code session, with no instructions other than this package, installed it
+with the script into a temporary home, set up a project, planned, built a small page, ran the publish
+check and handed off (guard OK, two commits). Writes into `~/.claude/` (path rules, helpers, the import
+line) need your approval in Claude Code — a headless run cannot give it, so that step was checked by
+hand. Nothing has yet been run on a real Antigravity install; the Antigravity paths come from its
+documentation (December 2026). Reports and fixes are welcome.
 
 ## License
 
