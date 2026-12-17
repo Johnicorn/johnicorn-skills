@@ -41,6 +41,7 @@ Atbilstība specifikācijai vēl nenozīmē, ka kļūdu nav.
    ## Ieteikums: pieņemt / pieņemt ar labojumiem / noraidīt
    ```
 7. **Nodošana** ar skillu `sesijas-nodosana`, atskaiti komitējot **tajā pašā** commit kā HANDOFF:
+   - "Sesija sākās no": kā jebkurā nodošanā, `git log -1 --format=%h -- HANDOFF.md` pirms šī commit;
    - "Izdarīts un pārbaudīts": krusta pārbaude ar spriedumu skaitu un atskaites ceļu;
    - iepriekšējā bloka atvērtos punktus pārnes;
    - **PĀRBAUDE:** spriedums un atskaites ceļš; **NĀKAMAIS:** vajadzīgie labojumi (vai nākamais

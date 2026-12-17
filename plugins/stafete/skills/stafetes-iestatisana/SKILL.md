@@ -10,7 +10,7 @@ iepriekšējais, un turpināt. Viss, kas jāzina abiem, dzīvo repo failos. Rīk
 (Claude auto memory, Antigravity Knowledge) netiek izmantota kā kopīgā atmiņa.
 
 Šabloni ir šī skilla mapē `templates/`, sargs ir `scripts/handoff_guard.py`. Šablonos `{{…}}` ir
-vieta vērtībai: aizvieto visu kopā ar figūriekavām. Esošu failu nepārraksti: parādi cilvēkam, ko
+vieta vērtībai: aizvieto visu kopā ar figūriekavām; ko nevari aizpildīt, raksti "nav" vai "nav zināms". Esošu failu nepārraksti: parādi cilvēkam, ko
 pievienotu, un pievieno tikai pēc OK.
 
 ## Režīms "globāli" (vienreiz katrā datorā)
@@ -53,8 +53,8 @@ pievienotu, un pievieno tikai pēc OK.
    ieliec to pirmajā rindā (ja ir `CLAUDE.md`, Claude Code `AGENTS.md` pats nelasa).
 6. **Atmiņa.** Ja nav `atmina/`: izveido `atmina/00-indekss.md` no `templates/atmina-00-indekss.md`,
    kā arī `atmina/10-fakti.md` un `atmina/20-lemumi.md` tikai ar virsrakstu.
-7. **HANDOFF.** Izveido `HANDOFF.md` no `templates/HANDOFF.md`. "Sesija sākās no" = bāzes commit
-   (vai pēdējais commit pirms stafetes). Pirmo bloku aizpildi tikai ar pārbaudītiem faktiem: kas ir
+7. **HANDOFF.** Izveido `HANDOFF.md` no `templates/HANDOFF.md`. "Sesija sākās no" = "nav (pirmā sesija)";
+   no nākamās nodošanas to vienmēr rēķina `git log -1 --format=%h -- HANDOFF.md`. Pirmo bloku aizpildi tikai ar pārbaudītiem faktiem: kas ir
    repo (git log, faili), ko cilvēks sauc par nākamo soli. Ko nezini, raksti "nav zināms".
    `docs/session-log.md` no `templates/session-log.md`.
 8. **Sargs.** Kopē `scripts/handoff_guard.py` uz projekta `tools/handoff_guard.py` un palaid:

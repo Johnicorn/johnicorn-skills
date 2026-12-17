@@ -33,8 +33,8 @@ un git. Raksti tā, lai viņš var turpināt, neko neminot.
      **PĀRBAUDE:** "nav veikta", ja šī sesija mainīja kodu un neviens cits to vēl nav pārbaudījis.
      **MĀCĪBAS:** vault faila nosaukums vai "nav".
    - Datumus ņem no `git log` vai `date`, ne no galvas. Nekādu atslēgu, paroļu, tokenu.
-8. **Session-log.** Atjauno `docs/session-log.md` tabulu ar
-   `git log --format="| %ad | %h | %s |" --date=short -- HANDOFF.md`.
+8. **Session-log.** Palaid `git log --format="| %ad | %h | %s |" --date=short -- HANDOFF.md` un ar tās
+   izvadi aizstāj `docs/session-log.md` tabulas rindas (zem galvenes; jaunākā augšā).
    Žurnālā ir **aizstātie** bloki; šīs sesijas bloks tajā parādīsies, kad nākamā sesija to aizstās.
 9. **Sargs.** `python tools/handoff_guard.py HANDOFF.md --field-regex "NĀKAMAIS"` (Windows, ja `python`
    neatbild: `py`). Ja krīt, labo HANDOFF, ne sargu. Ja Python nav: pārbaudi ar roku — tieši viens
