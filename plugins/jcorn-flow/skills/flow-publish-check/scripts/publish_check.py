@@ -10,9 +10,10 @@ What it checks:
   * your own list of words that must never be published (--list): client and person names, private
     projects, local paths, e-mails. Format: see templates/forbidden-words.txt.
 
-Positive control (law L2): every `sample:` line in a section must be matched by that section's `rx:`
-patterns, and the built-in key patterns have built-in samples. If any sample is NOT matched, the list
-is broken and the scan stops with exit code 2 — a broken list can never report "clean".
+Positive control (law L2): every `sample:` line must be matched by its section's `rx:` patterns, and
+every `rx:` pattern must match at least one sample of its section (the built-in key patterns have
+built-in samples). A sample nothing matches, a pattern no sample reaches, or a words file with no
+patterns = a broken list: the scan stops with exit code 2 — a broken list can never report "clean".
 
 Exit codes: 0 clean · 1 findings · 2 broken list, bad usage or unreadable input.
 With `-- <command ...>`: the command runs only when the scan is clean, and its exit code is returned.
@@ -43,10 +44,16 @@ KEY_SECTION = {
         r"\baiza[0-9a-z_-]{35}",
         r"-----begin [a-z ]*private key",
     ],
+    # One sample per pattern; built by concatenation so this file does not match itself.
     "samples": [
         "sk-ant-api03-" + "x" * 16,
-        "-----BEGIN RSA " + "PRIVATE KEY-----",  # split so this file does not match itself
+        "sk-" + "a" * 24,
         "AKIA" + "ABCDEFGHIJKLMNOP",
+        "ghp_" + "a1" * 18,
+        "github_" + "pat_" + "a" * 24,
+        "xox" + "b-" + "1234567890-abc",
+        "AIza" + "b" * 35,
+        "-----BEGIN RSA " + "PRIVATE KEY-----",
     ],
 }
 
@@ -96,14 +103,16 @@ def compile_sections(sections):
 
 
 def positive_control(sections):
-    """Every sample must hit its own section; every section with rx must have a sample."""
+    """Every sample must hit its section, and every pattern must hit at least one sample of its section
+    (a pattern no sample can reach is untested — a dead pattern would otherwise pass unnoticed)."""
     broken = []
     for s in sections:
-        if s["rx"] and not s["samples"]:
-            broken.append(f"[{s['name']}] has patterns but no sample: add a 'sample:' line it must match")
         for sample in s["samples"]:
             if not any(r.search(sample) for r in s["rx"]):
                 broken.append(f"[{s['name']}] sample not matched: {sample!r}")
+        for r in s["rx"]:
+            if not any(r.search(sample) for sample in s["samples"]):
+                broken.append(f"[{s['name']}] pattern matches no sample: {r.pattern!r} — add a 'sample:' it must match")
     return broken
 
 
@@ -155,7 +164,10 @@ def main(argv):
     if not paths:
         fail("give at least one path to scan (see --help)")
 
-    sections = compile_sections([KEY_SECTION] + (parse_words_file(words_file) if words_file else []))
+    own = parse_words_file(words_file) if words_file else []
+    if words_file and not any(s["rx"] for s in own):
+        fail(f"words file {words_file} has no 'rx:' patterns — an empty list cannot report clean")
+    sections = compile_sections([KEY_SECTION] + own)
     broken = positive_control(sections)
     if broken:
         for b in broken:

@@ -72,6 +72,21 @@ class PublishCheck(unittest.TestCase):
         self.assertEqual(code, 2, out)
         self.assertIn("no sample", out)
 
+    def test_dead_pattern_without_its_own_sample_is_broken(self):
+        with open(self.words, "w", encoding="utf-8") as f:
+            f.write("## Clients\nrx: \\bacme\\b\nrx: \\bglobex\\b\nsample: Acme\n")  # globex never tested
+        code, out = run(self.payload, "--list", self.words)
+        self.assertEqual(code, 2, out)
+        self.assertIn("pattern matches no sample", out)
+        self.assertIn("globex", out)
+
+    def test_words_file_without_patterns_is_broken(self):
+        with open(self.words, "w", encoding="utf-8") as f:
+            f.write("# only comments\n## Clients\n")
+        code, out = run(self.payload, "--list", self.words)
+        self.assertEqual(code, 2, out)
+        self.assertIn("no 'rx:' patterns", out)
+
     def test_key_pattern_is_found_without_a_words_list(self):
         # Two key kinds that only one built-in pattern each can catch (GitHub token, AWS key id).
         self.write("app.js", "const a = 'ghp_" + "a1" * 18 + "';\nconst b = 'AKIA" + "Z" * 16 + "';\n")

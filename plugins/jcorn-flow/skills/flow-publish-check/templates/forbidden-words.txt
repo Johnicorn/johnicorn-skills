@@ -2,7 +2,8 @@
 #
 # Keep YOUR copy outside every repository you publish (e.g. next to your keys folder): the list itself
 # names what is private. Format: a "## section" heading, then "rx:" lines (Python regular expressions,
-# case-insensitive) and "sample:" lines. Every sample MUST be matched by the section's patterns —
+# case-insensitive) and "sample:" lines. Every sample MUST be matched by the section's patterns, and
+# every pattern MUST match at least one sample —
 # otherwise the scanner stops with "broken list" (a positive control: a list that cannot hit is not
 # allowed to report "clean"). Write samples in the forms that really occur (inflections, plurals).
 
@@ -37,4 +38,5 @@ rx: [\w-]+\.pages\.dev
 rx: [\w-]+\.workers\.dev
 rx: localhost:\d+
 sample: my-site-v2.pages.dev
+sample: api.my-worker.workers.dev
 sample: localhost:8080

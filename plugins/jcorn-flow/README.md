@@ -94,8 +94,8 @@ Read [METHOD.md](METHOD.md) section 0 first: six ideas, two minutes.
 
 Version 1.0 (2026-12-17). Replaces the earlier `stafete` plugin (the session relay), which is now
 section 9 of the method and the skills `flow-start`, `flow-handoff`, `flow-review`, `flow-lessons`.
-On 2026-12-17 a fresh Claude Code session, with no instructions other than this package, installed it
-with the script into a temporary home, set up a project, planned, built a small page, ran the publish
+On 2026-12-17 a fresh Claude Code session in safe mode (no CLAUDE.md, skills, plugins or hooks other
+than this package — checked in its transcript) installed it with the script into a temporary home, set up a project, planned, built a small page, ran the publish
 check and handed off (guard OK, two commits). Writes into `~/.claude/` (path rules, helpers, the import
 line) need your approval in Claude Code — a headless run cannot give it, so that step was checked by
 hand. Nothing has yet been run on a real Antigravity install; the Antigravity paths come from its

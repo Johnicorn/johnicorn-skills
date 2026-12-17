@@ -2,8 +2,8 @@
 """Fail-closed guard for a lean, current-block-only handoff file.
 
 Keeps an always-loaded session handoff from bloating: caps size, requires exactly one current
-block, and requires an archive sentinel as the last line. Part of the operational-memory-hygiene
-skill. Zero dependencies. Run before committing a handoff update:
+block, and requires an archive sentinel as the last line. Part of jcorn-flow (method section 9).
+Zero dependencies. Run before committing a handoff update:
 
     python handoff_guard.py HANDOFF.md      # exit 0 = clean, exit 1 = prints each violation
 
@@ -11,7 +11,7 @@ Caps / sentinel / heading are overridable; the next-task field check is opt-in (
 The guard is deliberately fail-closed, not adversarial-proof: the handoff is self-authored per a
 documented convention, so a wrong shape should error loudly and get fixed, not be defended against.
 
-Stafete copy: the project runs it as
+In a jcorn-flow project it runs as
     python tools/handoff_guard.py HANDOFF.md --field-regex "NEXT:"
 """
 from __future__ import annotations
