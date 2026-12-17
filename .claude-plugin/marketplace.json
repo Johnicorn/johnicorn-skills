@@ -14,6 +14,17 @@
       "license": "MIT",
       "keywords": ["latvian", "latviešu", "nlp", "writing", "de-slop", "style"],
       "category": "writing"
+    },
+    {
+      "name": "stafete",
+      "displayName": "Stafete",
+      "source": "./plugins/stafete",
+      "description": "Agent relay for Claude Code + Google Antigravity on one project: session start, one-block HANDOFF with a guard, cross-agent review, lessons loop through an Obsidian vault (Latvian)",
+      "version": "0.1.0",
+      "author": { "name": "Jānis Patmalnieks" },
+      "license": "MIT",
+      "keywords": ["handoff", "antigravity", "multi-agent", "obsidian", "latvian", "latviešu", "workflow"],
+      "category": "productivity"
     }
   ]
 }

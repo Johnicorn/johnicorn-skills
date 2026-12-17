@@ -1,0 +1,9 @@
+{
+  "name": "stafete",
+  "displayName": "Stafete",
+  "version": "0.1.0",
+  "description": "Agent relay for Claude Code + Google Antigravity on one project: session start, one-block HANDOFF, cross-agent review and a lessons loop through an Obsidian vault (Latvian)",
+  "author": { "name": "Jānis Patmalnieks" },
+  "license": "MIT",
+  "skills": "./skills/"
+}
