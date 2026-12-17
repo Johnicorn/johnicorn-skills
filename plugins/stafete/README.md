@@ -4,7 +4,7 @@ Aģentu stafete: **Claude Code** un **Google Antigravity** pārmaiņus strādā 
 viens otra darbu. Katra sesija sākas ar `HANDOFF.md` un beidzas ar jaunu HANDOFF bloku un commit.
 Otrs aģents var pārbaudīt pirmā darbu, un mācības caur Obsidian vault kļūst par noteikumiem.
 
-Pilna metodika ar pamatojumiem: [BLUEPRINT.md](BLUEPRINT.md).
+Īsumā, kas tas ir un kam: [BRIEF.md](BRIEF.md). Pilna metodika ar pamatojumiem: [BLUEPRINT.md](BLUEPRINT.md).
 
 ## Skilli
 
