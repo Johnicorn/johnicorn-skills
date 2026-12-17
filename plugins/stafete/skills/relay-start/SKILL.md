@@ -23,7 +23,8 @@ does not add up.
    - Commits after the start point (`git log --oneline <start>..HEAD`): someone worked without a
      handoff. Say so and show those commits.
    - **NEXT TOOL** in HANDOFF names another tool: mention it (the human may switch on purpose).
-   - **REVIEW: not done** and the previous session changed code: suggest a cross-review (skill
+   - **REVIEW: not done** and the previous session changed code (files other than `HANDOFF.md`,
+     `docs/` and `memory/`): suggest a cross-review (skill
      `relay-review`) before new work.
    - No `HANDOFF.md`: suggest the `relay-setup` skill.
 4. **Report to the human** in at most 5 lines:

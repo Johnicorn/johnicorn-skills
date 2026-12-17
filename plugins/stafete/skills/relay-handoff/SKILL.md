@@ -27,7 +27,8 @@ it has is the repository files and git. Write so that it can continue without gu
    - **Done and verified:** only what was done and checked, with the check (command → result).
    - **Not done or not verified:** everything else. Write unchecked behaviour as an intention or a
      guess, never as a fact.
-   - **Decisions and facts:** who decided, when, short quote.
+   - **Decisions and facts:** who decided, when, short quote. If you decided it yourself, write
+     "agent decision" and the reason; never invent a quote.
    - **Open or blocked:** the exact command and what refused it (not "X does not work").
    - **NEXT:** numbered, checkable steps. **NEXT TOOL:** which tool and why.
      **REVIEW:** "not done" if this session changed code and nobody else has checked it yet.

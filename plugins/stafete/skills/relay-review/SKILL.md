@@ -12,7 +12,8 @@ that wrote the code. Meeting the spec does not mean free of bugs.
 ## Steps
 
 1. **Scope.** The work under review runs from the HANDOFF field "Session started at" to the last
-   commit that changed HANDOFF. If there are uncommitted changes, stop and ask: only committed work is reviewed.
+   commit that changed HANDOFF, which is normally `HEAD`. If there are uncommitted changes, stop and ask:
+   only committed work is reviewed. Changes in `memory/` stay in scope on purpose.
    - commits: `git log --oneline <start>..HEAD`
    - code without the handoff files: `git diff --stat <start>..HEAD -- . ":(exclude)HANDOFF.md" ":(exclude)docs"`
 2. **Claims.** List every item under "Done and verified" and, if HANDOFF names a plan, every "done

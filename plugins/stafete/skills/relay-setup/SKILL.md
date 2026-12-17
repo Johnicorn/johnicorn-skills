@@ -50,7 +50,8 @@ Talk to the human in their language; write shared files in the project's languag
 4. **Antigravity rules.** If `GEMINI.md` or `.agents/rules/` hold rules that Claude also needs, offer to
    move them into the "Project rules" section of `AGENTS.md`, tagged `[from GEMINI.md]`. After OK, move
    them and remove them from the source file, leaving the line "Shared rules are in AGENTS.md".
-   Antigravity reads both files, so a rule left in both would load twice.
+   Antigravity reads both files, so a rule left in both would load twice. Keep `GEMINI.md` with its
+   heading and the pointer line; a file in `.agents/rules/` left with no rules can be deleted after OK.
 5. **CLAUDE.md.** If missing: create it with the single line `@AGENTS.md`. If present without that
    line: insert it as the first line (when `CLAUDE.md` exists, Claude Code does not read `AGENTS.md` on its own).
 6. **Memory.** If there is no `memory/` folder: create `memory/00-index.md` from
@@ -58,7 +59,8 @@ Talk to the human in their language; write shared files in the project's languag
 7. **HANDOFF.** Create `HANDOFF.md` from `templates/HANDOFF.md`. "Session started at" = "none (first
    session)"; from the next handoff on it is always `git log -1 --format=%h -- HANDOFF.md`. Fill the
    first block with verified facts only: what is in the repo (git log, files) and what the human calls
-   the next step. Create `docs/session-log.md` from `templates/session-log.md`.
+   the next step. First block: REVIEW "none (no code changed)", NEXT TOOL "any", LESSONS "none".
+   Create `docs/session-log.md` from `templates/session-log.md`.
 8. **Guard.** Copy `scripts/handoff_guard.py` to the project's `tools/handoff_guard.py` and run
    `python tools/handoff_guard.py HANDOFF.md --field-regex "NEXT:"` (Windows: `py` if `python` does not
    answer). It must print `OK`.
